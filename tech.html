@@ -1,0 +1,695 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Learn | Organic Farming Hub</title>
+  <style>
+    /* Animation for fade-up */
+@keyframes fadeUp {
+  from {
+    opacity: 0;
+    transform: translateY(30px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.video, .blog-card, .testimonial, .faq-item, .quiz, .feedback-form {
+  opacity: 0;
+  transform: translateY(30px);
+  animation: fadeUp 0.7s ease-out forwards;
+}
+
+
+.quiz {
+  animation-delay: 0.6s;
+}
+.feedback-form {
+  animation-delay: 0.8s;
+}
+    body {
+      margin: 0;
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+      background-color: #f1f8e9;
+      color: #2e4e1e;
+    }
+
+    header {
+      background: linear-gradient(to right, #8bc34a, #689f38);
+      color: white;
+      text-align: center;
+      padding: 1.5em 1em;
+    }
+
+    nav {
+      background-color: #dcedc8;
+      padding: 0.8em;
+      text-align: center;
+    }
+
+    nav a {
+      margin: 0 15px;
+      text-decoration: none;
+      color: #33691e;
+      font-weight: bold;
+      padding: 6px 12px;
+      border-radius: 6px;
+      transition: background-color 0.3s;
+    }
+
+    nav a:hover {
+      background-color: #aed581;
+      color: white;
+    }
+
+    main {
+      max-width: 1100px;
+      margin: auto;
+      padding: 2em;
+    }
+
+    .section-title {
+      font-size: 1.6em;
+      margin: 1.5em 0 0.5em;
+      color: #558b2f;
+    }
+
+    .video-container, .blog-container, .faq-container, .testimonial-container, .gallery-container {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 20px;
+      justify-content: center;
+      margin-bottom: 2em;
+    }
+
+    .video, .blog-card, .testimonial, .gallery-image {
+      flex: 1 1 300px;
+      background-color: #ffffff;
+      border-radius: 10px;
+      box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
+      overflow: hidden;
+      transition: transform 0.3s;
+    }
+
+    .video:hover, .blog-card:hover, .testimonial:hover, .gallery-image:hover {
+      transform: scale(1.02);
+    }
+
+    .video iframe {
+      width: 100%;
+      height: 200px;
+      border: none;
+    }
+
+    .blog-card img, .testimonial img, .gallery-image img {
+      width: 100%;
+      height: 160px;
+      object-fit: cover;
+    }
+
+    .content {
+      padding: 1em;
+    }
+
+    .blog-card h3, .testimonial h3 {
+      margin-top: 0;
+      color: #4a7d1d;
+    }
+
+    .faq-item {
+      width: 100%;
+      background: #ffffff;
+      border-radius: 8px;
+      padding: 1em;
+      margin-bottom: 10px;
+      box-shadow: 0 2px 6px rgba(0,0,0,0.05);
+      cursor: pointer;
+    }
+
+    .faq-item h4 {
+      margin: 0;
+    }
+
+    .faq-answer {
+      display: none;
+      margin-top: 0.5em;
+      font-size: 0.95em;
+    }
+
+    .quiz {
+      background-color: #ffffff;
+      padding: 1em;
+      border-radius: 10px;
+      box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
+      max-width: 600px;
+      margin: auto auto 2em;
+    }
+
+    .quiz h3 {
+      margin-top: 0;
+    }
+
+    .quiz label {
+      display: block;
+      margin: 0px;
+    
+    }
+
+    .feedback-form {
+      background: #ffffff;
+      padding: 1em;
+      border-radius: 10px;
+      box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
+      max-width: 600px;
+      margin: auto auto 2em;
+    }
+
+    .feedback-form input, .feedback-form textarea {
+      width: 100%;
+      padding: 10px;
+      margin: 0.5em 0;
+      border: 1px solid #ccc;
+      border-radius: 6px;
+    }
+
+    .feedback-form button {
+      background: #689f38;
+      color: white;
+      padding: 10px 20px;
+      border: none;
+      border-radius: 6px;
+      cursor: pointer;
+    }
+    .btn-center {
+      text-align: center;
+      margin: 3em 0 2em;
+    }
+    .btn-center a button {
+      padding: 14px 32px;
+      font-size: 17px;
+      background: linear-gradient(to right, #7cb342, #558b2f);
+      color: white;
+      border: none;
+      border-radius: 8px;
+      cursor: pointer;
+      transition: background 0.3s, transform 0.2s;
+    }
+    .btn-center a button:hover {
+      background: linear-gradient(to right, #558b2f, #33691e);
+      transform: scale(1.05);
+    }
+    footer {
+      background-color: #689f38;
+      color: white;
+      text-align: center;
+      padding: 1em;
+      margin-top: 2em;
+    }
+      .main-heading {
+  text-align: center;
+ 
+  color: white;
+  padding: 20px;
+  margin: 0;
+  font-family: 'Georgia', serif;
+  font-size: 34px;
+  letter-spacing: 2px;
+  text-shadow: 1px 1px 3px rgba(0, 0, 0, 0.2);
+ 
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+}
+
+.main-heading .main-logo {
+  height: 70px;
+  width: auto;
+  border-radius: 8px;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.15); /* Optional enhancement */
+}
+
+p{
+  font-size: large;
+}
+ label {
+    display: block;
+    margin-bottom: 0px; /* reduce space between options */
+     gap: 1px;
+  }
+
+  h3 {
+    margin-bottom: 6px; /* reduce space below question */
+    margin-top: 16px; /* reduce space between questions */
+  }
+  .quiz-options label {
+    display: block;
+   
+    margin-bottom: 0px; /* spacing between options - adjust as needed */
+    line-height: 0.5%;    /* line height for tighter layout */
+  }
+  
+h1{ padding:20px; }
+
+.container{
+    background:white;
+    color:black;
+    width:450px;
+    margin:50px auto;
+    padding:25px;
+    border-radius:12px;
+    box-shadow:0px 5px 15px rgba(0,0,0,0.3);
+}
+
+select,button{
+    width:90%;
+    padding:10px;
+    margin:10px;
+    border-radius:6px;
+}
+
+button{
+    background:green;
+    color:white;
+    border:none;
+    cursor:pointer;
+}
+
+button:hover{
+    background:#145a32;
+}
+
+.score{
+    font-size:22px;
+    font-weight:bold;
+    color:green;
+}
+
+#resultPage{
+    display:none;
+}
+  </style>
+  <script>
+    function toggleAnswer(el) {
+      const answer = el.nextElementSibling;
+      answer.style.display = answer.style.display === 'block' ? 'none' : 'block';
+    }
+    function submitQuiz() {
+      alert("Thank you for taking the quiz! Based on your answers, we recommend Organic Mixed Farming.");
+    }
+    function toggleQuiz() {
+    const moreQuiz = document.getElementById("more-quiz");
+    const btn = document.getElementById("toggleBtn");
+
+    if (moreQuiz.style.display === "none") {
+      moreQuiz.style.display = "block";
+      btn.textContent = "View Less";
+    } else {
+      moreQuiz.style.display = "none";
+      btn.textContent = "View More";
+      window.scrollTo({ top: 0, behavior: 'smooth' }); // optional: scroll back up
+    }
+  }
+  </script>
+</head>
+<body>
+  <header>
+     <h1 class="main-heading">
+  <img src="C:\Users\Shrushti\OneDrive\Pictures\editlogo .png" alt="Logo" class="main-logo">
+  <span style="display: flex; align-items: flex-end; gap: 10px;">
+    <span style="font-size: 38px;">AGRO</span>
+    <span style="position: relative; font-size: 38px;">
+      CROPS
+      <span style="position: absolute; top: 100%; left: 50%; transform: translateX(-50%); font-size: 14px; color: #ffffff; white-space: nowrap;">
+        Organic Farming
+      </span>
+    </span>
+  </span>
+</h1>
+ 
+  </header>
+
+  <nav>
+    <a href="hom.html">Home</a>
+    <a href="abou.html">About</a>
+   
+    <a href="tech.html">Techniques</a>
+    <a href="con.html">Contact</a>
+    
+  </nav>
+
+  <main>
+    <div class="section-title">🎥 Learning Through Videos</div>
+    <div class="video-container">
+      <div class="video">
+        <iframe src="C:\Users\Shrushti\Downloads\videoplayback (2).mp4" allowfullscreen></iframe>
+      </div>
+      <div class="video">
+        <iframe src="C:\Users\Shrushti\Downloads\videoplayback.mp4" allowfullscreen></iframe>
+      </div>
+    </div>
+
+    <div class="section-title">📚 Blog & Knowledge Corner</div>
+    <div class="blog-container">
+      <div class="blog-card">
+        <img src="https://th.bing.com/th/id/OIP.2HL-zhS54qYiIj-8_gFnEwHaE8?w=257&h=180&c=7&r=0&o=7&dpr=1.3&pid=1.7&rm=3" alt="Blog">
+        <div class="content">
+          <h3>Benefits of Organic Farming</h3>
+          <p>Understand how organic farming boosts health and environment while keeping yields sustainable.</p>
+        </div>
+      </div>
+      <div class="blog-card">
+        <img src="https://th.bing.com/th/id/OIP.xCTKAXsFRwY6oXOxtxsGuwHaE8?w=272&h=181&c=7&r=0&o=7&dpr=1.3&pid=1.7&rm=3" alt="Soil">
+        <div class="content">
+          <h3>Soil Health and Biodiversity</h3>
+          <p>Explore how organic techniques nurture the ecosystem beneath your feet.</p>
+        </div>
+      </div>
+    </div>
+
+    <div class="section-title">🧑‍🌾 Farmer Testimonials</div>
+    <div class="testimonial-container">
+      <div class="testimonial">
+        <img src="https://th.bing.com/th/id/OIP.CkbXn_on9IWNDOCrykJr1QHaE0?w=306&h=199&c=7&r=0&o=7&dpr=1.3&pid=1.7&rm=3" alt="Farmer">
+        <div class="content">
+          <h3>Sunil Jadhav</h3>
+          <p>"Since switching to organic, my soil health has improved, and pests are naturally controlled!"</p>
+        </div>
+      </div>
+      <div class="testimonial">
+        <img src="https://th.bing.com/th/id/OIP.hSV3fPHnDKnGU8Q9gPtSjgHaE7?w=306&h=203&c=7&r=0&o=7&dpr=1.3&pid=1.7&rm=3" alt="Farmer">
+        <div class="content">
+          <h3>Rekha Pawar</h3>
+          <p>"Customers trust my produce more now, and I’ve seen better yields with natural compost."</p>
+        </div>
+      </div>
+    </div>
+
+    <h1>🌾 AgroCrops - Climate Smart AI</h1>
+
+<!-- INPUT PAGE -->
+<div class="container" id="inputPage">
+
+<h3>Enter Climate Details</h3>
+
+<select id="region" onchange="updateCities()">
+    <option value="">Select Region</option>
+    <option>Maharashtra</option>
+    <option>Punjab</option>
+    <option>Rajasthan</option>
+    <option>Tamil Nadu</option>
+</select>
+
+<select id="city">
+    <option value="">Select City</option>
+</select>
+
+<select id="rainfall">
+    <option value="">Select Rainfall</option>
+    <option>Low</option>
+    <option>Medium</option>
+    <option>High</option>
+</select>
+
+<select id="soil">
+    <option value="">Select Soil Type</option>
+    <option>Alluvial Soil</option>
+    <option>Black Soil (Regur)</option>
+    <option>Red Soil</option>
+    <option>Laterite Soil</option>
+    <option>Sandy Soil</option>
+    <option>Clay Soil</option>
+    <option>Loamy Soil</option>
+</select>
+
+<select id="temp">
+    <option value="">Select Temperature</option>
+    <option>Hot</option>
+    <option>Moderate</option>
+    <option>Cold</option>
+</select>
+
+<button onclick="getRecommendation()">Get AI Recommendation</button>
+
+</div>
+
+<!-- RESULT PAGE -->
+<div class="container" id="resultPage">
+
+<h3>🌍 AI Recommendation Result</h3>
+
+<p><strong>Region:</strong> <span id="showRegion"></span></p>
+<p><strong>City:</strong> <span id="showCity"></span></p>
+
+<p><strong>Recommended Crop:</strong></p>
+<p id="crop"></p>
+
+<p><strong>Water Saving Tip:</strong></p>
+<p id="water"></p>
+
+<p><strong>Sustainability Score:</strong></p>
+<p class="score" id="score"></p>
+
+<button onclick="goBack()">Back</button>
+
+</div>
+
+<script>
+
+// Only Farming Friendly Cities
+function updateCities(){
+
+    var region=document.getElementById("region").value;
+    var cityDropdown=document.getElementById("city");
+
+    cityDropdown.innerHTML="<option value=''>Select City</option>";
+
+    var cities=[];
+
+    if(region=="Maharashtra"){
+        cities=["Pune","Nashik","Nagpur","Kolhapur","Aurangabad","Sangli","Satara","Amravati","Solapur"];
+    }
+    else if(region=="Punjab"){
+        cities=["Ludhiana","Amritsar","Patiala","Bathinda"];
+    }
+    else if(region=="Rajasthan"){
+        cities=["Jaipur","Jodhpur","Bikaner","Udaipur"];
+    }
+    else if(region=="Tamil Nadu"){
+        cities=["Coimbatore","Madurai","Salem","Tiruchirappalli"];
+    }
+
+    for(var i=0;i<cities.length;i++){
+        var option=document.createElement("option");
+        option.text=cities[i];
+        option.value=cities[i];
+        cityDropdown.add(option);
+    }
+}
+
+function getRecommendation(){
+
+    var region=document.getElementById("region").value;
+    var city=document.getElementById("city").value;
+    var rainfall=document.getElementById("rainfall").value;
+    var soil=document.getElementById("soil").value;
+    var temp=document.getElementById("temp").value;
+
+    if(region=="" || city=="" || rainfall=="" || soil=="" || temp==""){
+        alert("Please select all fields");
+        return;
+    }
+
+    var crop="";
+    var water="";
+    var score=0;
+
+    if(rainfall=="Low"){
+        score=70;
+        water="Use drip irrigation.";
+    }
+    else if(rainfall=="Medium"){
+        score=85;
+        water="Use sprinkler irrigation.";
+    }
+    else{
+        score=90;
+        water="Ensure proper drainage.";
+    }
+
+    if(region=="Maharashtra" && soil=="Black Soil (Regur)"){
+        crop="Cotton / Soybean";
+    }
+    else if(region=="Punjab"){
+        crop="Rice / Wheat";
+    }
+    else if(region=="Rajasthan"){
+        crop="Bajra / Guar";
+    }
+    else if(region=="Tamil Nadu"){
+        crop="Millets / Groundnut";
+    }
+    else{
+        crop="Mixed Seasonal Crops";
+    }
+
+    document.getElementById("showRegion").innerText=region;
+    document.getElementById("showCity").innerText=city;
+    document.getElementById("crop").innerText=crop;
+    document.getElementById("water").innerText=water;
+    document.getElementById("score").innerText=score+"/100";
+
+    document.getElementById("inputPage").style.display="none";
+    document.getElementById("resultPage").style.display="block";
+}
+
+function goBack(){
+    document.getElementById("inputPage").style.display="block";
+    document.getElementById("resultPage").style.display="none";
+}
+function submitQuiz(){
+
+  var soil = document.querySelector('input[name="q1"]:checked');
+
+  if(!soil){
+      alert("Please select soil type!");
+      return;
+  }
+
+  var crop="";
+  var method="";
+  var fertilizer="";
+  var equipment="";
+
+  if(soil.value=="Loamy"){
+      crop="Vegetables";
+      method="Use crop rotation and drip irrigation.";
+      fertilizer="Vermicompost and Neem Cake.";
+      equipment="Drip system and hand tools.";
+  }
+  else if(soil.value=="Black"){
+      crop="Cotton or Soybean";
+      method="Maintain spacing and moisture control.";
+      fertilizer="Farmyard manure.";
+      equipment="Seed drill and sprayer.";
+  }
+  else{
+      crop="Millets";
+      method="Light irrigation and mulching.";
+      fertilizer="Organic compost.";
+      equipment="Basic tools.";
+  }
+
+  document.getElementById("quizOutput").innerHTML =
+  "<b>Recommended Crop:</b> " + crop + "<br><br>" +
+  "<b>Method:</b> " + method + "<br><br>" +
+  "<b>Organic Fertilizer:</b> " + fertilizer + "<br><br>" +
+  "<b>Equipment:</b> " + equipment;
+
+  document.getElementById("quizResult").style.display="block";
+}
+
+</script>
+
+    <div class="section-title">🧪 Quiz: Which Method Suits You?</div>
+    <div class="quiz">
+    
+
+<h3>1. What type of soil is present on your farm?</h3> 
+<label><input type="radio" name="q1" value="Sandy"> Sandy </label><br>
+<label><input type="radio" name="q1" value="Clayey"> Clayey</label><br>
+<label><input type="radio" name="q1" value="Loamy"> Loamy</label><br>
+<label><input type="radio" name="q1" value="Laterite"> Laterite</label><br>
+<label><input type="radio" name="q1" value=" Black Soil"> Black Soil</label><br><br>
+
+<h3>2. What is the approximate pH level of your soil?</h3> 
+<label><input type="radio" name="q2" value=" Less than 5.5 (Acidic)"> Less than 5.5 (Acidic)</label><br>
+<label><input type="radio" name="q2" value=" 5.5 – 7.0 (Neutral)"> 5.5 – 7.0 (Neutral)</label><br>
+<label><input type="radio" name="q2" value="7.1 – 8.5 (Slightly Alkaline)"> 7.1 – 8.5 (Slightly Alkaline)</label><br>
+<label><input type="radio" name="q2" value=" Above 8.5 (Highly Alkaline)"> Above 8.5 (Highly Alkaline)</label><br>
+<label><input type="radio" name="q2" value=" Not Tested Yet"> Not Tested Yet</label><br><br>
+<div id="more-quiz" style="display: none;">
+<h3>3. What is the size of your land?</h3> 
+<label><input type="radio" name="q3" value=" Less than 1 acre"> Less than 1 acre</label><br>
+<label><input type="radio" name="q3" value=" 1 – 3 acres"> 1 – 3 acres</label><br>
+<label><input type="radio" name="q3" value=" 3 – 5 acres"> 3 – 5 acres</label><br>
+<label><input type="radio" name="q3" value=" More than 5 acres"> More than 5 acres</label><br><br>
+
+<h3>4. Do you have access to irrigation?</h3> 
+<label><input type="radio" name="q4" value="  Yes – Well/Borewell"> Yes – Well/Borewell</label><br>
+<label><input type="radio" name="q4" value=" Yes – Canal/Drip"> Yes – Canal/Drip</label><br>
+<label><input type="radio" name="q4" value=" Only rainwater"> Only rainwater</label><br>
+<label><input type="radio" name="q4" value=" No irrigation source"> No irrigation source</label><br><br>
+
+<h3>5. What is the water source quality?</h3> 
+<label><input type="radio" name="q5" value="  Pure & clean"> Pure & clean</label><br>
+<label><input type="radio" name="q5" value="Slightly hard"> Slightly hard</label><br>
+<label><input type="radio" name="q5" value=" Saline/poor quality"> Saline/poor quality</label><br>
+<label><input type="radio" name="q5" value=" Not tested"> Not tested</label><br><br>
+
+<h3>6. How much sunlight does your field receive daily?</h3> 
+<label><input type="radio" name="q6" value="  Less than 4 hours"> Less than 4 hours</label><br>
+<label><input type="radio" name="q6" value="  4–6 hours"> 4–6 hours</label><br>
+<label><input type="radio" name="q6" value="  6–8 hours"> 6–8 hours</label><br>
+<label><input type="radio" name="q6" value="  More than 8 hours"> More than 8 hours</label><br><br>
+
+<h3>7. What is your primary goal in farming?</h3> 
+<label><input type="radio" name="q7" value="  Organic farming"> Organic farming</label><br>
+<label><input type="radio" name="q7" value="  Profitable cash crops"> Profitable cash crops</label><br>
+<label><input type="radio" name="q7" value="  Fruits & vegetables for market"> Fruits & vegetables for market</label><br>
+<label><input type="radio" name="q7" value="  Fodder & grains for livestock"> Fodder & grains for livestock</label><br>
+<label><input type="radio" name="q7" value="  Not sure yet"> Not sure yet</label><br><br>
+
+<h3>8. Are there any common pests or diseases in your area?</h3> 
+<label><input type="radio" name="q8" value="  Yes – Many"> Yes – Many</label><br>
+<label><input type="radio" name="q8" value="  Very few"> Very few</label><br>
+<label><input type="radio" name="q8" value="  None"> None</label><br>
+<label><input type="radio" name="q8" value="  Not known"> Not known</label><br><br>
+
+<h3>9. Do you use any equipment currently?</h3> 
+<label><input type="radio" name="q9" value="  Tractor"> Tractor</label><br>
+<label><input type="radio" name="q9" value="  Hand tools"> Hand tools</label><br>
+<label><input type="radio" name="q9" value="  Sprayers"> Sprayers</label><br>
+<label><input type="radio" name="q9" value="  None"> None</label><br><br>
+
+<h3>10. Do you have prior experience in farming?</h3> 
+<label><input type="radio" name="q10" value=" Yes"> Yes</label><br>
+<label><input type="radio" name="q10" value="  No"> No</label><br>
+<label><input type="radio" name="q10" value="  Learning phase"> Learning phase</label><br><br>
+</div>
+<!-- View More Button -->
+<button id="toggleBtn" onclick="toggleQuiz()" style="padding: 10px 20px; background-color: #4caf50; color: white; border: none; border-radius: 6px;">View More</button>
+
+      
+     <button onclick="submitQuiz()">Submit</button>
+    </div>
+<div id="quizResult" style="display:none; margin-top:20px; padding:15px; background:#e8f5e9; border-radius:8px;">
+   <h3>🌱 Farming Recommendation</h3>
+   <div id="quizOutput"></div>
+</div>
+    <div class="section-title">✍️ Feedback</div>
+    <div class="feedback-form">
+      <form>
+        <input type="text" placeholder="Your Name" required>
+        <input type="email" placeholder="Your Email" required>
+        <textarea placeholder="Your Feedback" rows="4" required></textarea>
+        <button type="submit" >Submit</button>
+      </form>
+    </div>
+    
+
+    <div class="btn-center">
+      <a href="sec.html">
+        <button type="button">👉 Explore Categories</button>
+      </a>
+    </div>
+  </main>
+  
+
+  <footer>
+    &copy; 2025 Organic Farming Hub | Learn and Grow Naturally 🌱
+  </footer>
+</body>
+</html>

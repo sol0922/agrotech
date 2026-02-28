@@ -1,0 +1,173 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Checkout - Agro Crops</title>
+  <style>
+    body {
+      font-family: 'Segoe UI', sans-serif;
+      background: linear-gradient(135deg, #e9ffe9, #f0fff0);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      min-height: 100vh;
+      margin: 0;
+    }
+
+    @keyframes slideFadeIn {
+      from {
+        opacity: 0;
+        transform: translateY(30px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    .checkout-container {
+      background-color: white;
+      width: 90%;
+      max-width: 500px;
+      padding: 30px;
+      border-radius: 20px;
+      box-shadow: 0 15px 25px rgba(0, 100, 0, 0.2);
+      animation: slideFadeIn 0.9s ease-out;
+    }
+
+    h2 {
+      text-align: center;
+      color: #2e7d32;
+      margin-bottom: 20px;
+    }
+
+    label {
+      display: block;
+      margin-bottom: 8px;
+      color: #444;
+      font-weight: 500;
+    }
+
+    input, select {
+      width: 100%;
+      padding: 12px;
+      border: 1px solid #ccc;
+      border-radius: 10px;
+      margin-bottom: 20px;
+    }
+
+    button {
+      width: 100%;
+      padding: 14px;
+      background-color: #2e7d32;
+      color: white;
+      border: none;
+      border-radius: 12px;
+      font-size: 16px;
+      cursor: pointer;
+    }
+
+    button:hover {
+      background-color: #1b5e20;
+    }
+
+    #totalAmount {
+      text-align: center;
+      margin: 10px 0 20px;
+      font-weight: bold;
+      color: #1b5e20;
+      font-size: 18px;
+    }
+
+    .more-products {
+      text-align: center;
+      margin-top: 15px;
+    }
+
+    .more-products button {
+      padding: 10px 20px;
+      background-color: #8bc34a;
+      color: white;
+      border: none;
+      border-radius: 8px;
+      font-size: 16px;
+      cursor: pointer;
+      transition: background-color 0.3s ease;
+    }
+
+    .more-products button:hover {
+      background-color: #689f38;
+    }
+  </style>
+</head>
+<body>
+
+  <div class="checkout-container">
+    <h2>🛒 Complete Your Order</h2>
+    <form onsubmit="confirmOrder(event)">
+      <label for="productName">Products</label>
+      <input type="text" id="productName" name="product" readonly>
+
+      <label for="name">Full Name</label>
+      <input type="text" id="name" name="name" required>
+
+      <label for="address">Delivery Address</label>
+      <input type="text" id="address" name="address" required>
+
+      <label for="phone">Phone Number</label>
+      <input type="tel" id="phone" name="phone" pattern="[0-9]{10}" required>
+
+      <label for="payment">Payment Method</label>
+      <select id="payment" name="payment" required>
+        <option value="">-- Select --</option>
+        <option value="cod">Cash on Delivery</option>
+        <option value="upi">UPI</option>
+        <option value="card">Credit/Debit Card</option>
+      </select>
+
+      <div id="totalAmount">Total: ₹0</div>
+
+      <button type="submit">✅ Confirm Order</button>
+
+      <div class="more-products">
+        <a href="shop.html">
+          <button type="button">🛍 Add More Products</button>
+        </a>
+      </div>
+    </form>
+  </div>
+
+  <script>
+    const cart = JSON.parse(localStorage.getItem("cart")) || [];
+    const productInput = document.getElementById("productName");
+    const totalAmountDiv = document.getElementById("totalAmount");
+
+    if (cart.length === 0) {
+      productInput.value = "No products in cart";
+      alert("Cart is empty. Please add products from the shop.");
+      window.location.href = "shop.html";
+    } else {
+      let summary = cart.map(item => `${item.name} x${item.quantity || 1}`).join(", ");
+      productInput.value = summary;
+
+      let total = 0;
+      cart.forEach(item => {
+        const priceStr = (item.price || "0").toString().replace(/[^\d]/g, "");
+        const price = parseFloat(priceStr);
+        const qty = item.quantity || 1;
+        total += price * qty;
+      });
+
+      totalAmountDiv.textContent = `Total: ₹${total.toFixed(2)}`;
+    }
+
+    function confirmOrder(event) {
+      event.preventDefault();
+      alert("✅ Order Confirmed!\nThank you for shopping with Agro Crops!");
+      localStorage.removeItem("cart");
+      window.location.href = "shop.html";
+    }
+  </script>
+
+</body>
+</html>

@@ -1,0 +1,164 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Tractor – Agro Crops</title>
+  <style>
+    body {
+      background: #f0fff4;
+      font-family: 'Segoe UI', sans-serif;
+      color: #2e4d2e;
+      margin: 0;
+      padding: 0;
+      overflow-x: hidden;
+    }
+
+    header {
+      background: linear-gradient(to right, #558b2f, #aed581);
+      padding: 40px 20px;
+      text-align: center;
+      color: white;
+      box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
+      animation: fadeInDown 1.2s ease;
+    }
+
+    header h1 {
+      font-size: 3em;
+      margin: 0;
+      letter-spacing: 1px;
+    }
+
+    .container {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 30px;
+      padding: 40px 30px;
+      justify-content: center;
+      animation: fadeUp 1.5s ease;
+    }
+
+    .card {
+      flex: 1 1 420px;
+      background-color: #ffffff;
+      border-radius: 20px;
+      padding: 25px;
+      box-shadow: 0 6px 18px rgba(0, 0, 0, 0.1);
+      transition: 0.4s ease-in-out;
+    }
+
+    .card:hover {
+      transform: scale(1.03);
+      box-shadow: 0 10px 28px rgba(0, 0, 0, 0.15);
+    }
+
+    .image-section img {
+      width: 100%;
+      height: auto;
+      border-radius: 16px;
+      box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+      transition: transform 0.3s ease-in-out;
+    }
+
+    .image-section img:hover {
+      transform: scale(1.05);
+    }
+
+    h2 {
+      color: #33691e;
+      margin-top: 20px;
+      border-bottom: 2px solid #dce775;
+      padding-bottom: 8px;
+      font-size: 1.6em;
+    }
+
+    ul {
+      list-style: square inside;
+      line-height: 1.7;
+      margin-top: 10px;
+      font-size: 15.5px;
+    }
+
+    footer {
+      text-align: center;
+      padding: 20px;
+      background-color: #e6f5d0;
+      font-size: 14px;
+      color: #3e5e2e;
+      margin-top: 50px;
+    }
+
+    .back-btn {
+      display: inline-block;
+      margin-top: 30px;
+      padding: 12px 25px;
+      background-color: #7cb342;
+      color: white;
+      border-radius: 8px;
+      text-decoration: none;
+      transition: 0.3s ease;
+      font-weight: bold;
+    }
+
+    .back-btn:hover {
+      background-color: #558b2f;
+    }
+
+    /* Animations */
+    @keyframes fadeUp {
+      from { opacity: 0; transform: translateY(40px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    @keyframes fadeInDown {
+      from { opacity: 0; transform: translateY(-30px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+  </style>
+</head>
+<body>
+
+<header>
+  <h1>Tractor – Use & Maintenance</h1>
+</header>
+
+<div class="container">
+  <div class="card image-section">
+    <img src="https://th.bing.com/th/id/OIP.NTcwRVFseJHokWLUu-k4lAHaFj?w=263&h=197&c=7&r=0&o=7&dpr=1.3&pid=1.7&rm=3" alt="Tractor">
+  </div>
+
+  <div class="card">
+    <h2>Main Uses</h2>
+    <ul>
+      <li>Ploughing and preparing soil for cultivation</li>
+      <li>Transporting farm produce and tools</li>
+      <li>Planting and sowing operations with attachments</li>
+      <li>Spraying fertilizers and pesticides</li>
+      <li>Operating pumps, generators, and small machinery</li>
+    </ul>
+
+    <h2>Maintenance Tips</h2>
+    <ul>
+      <li>Change engine oil and filters regularly</li>
+      <li>Clean or replace air filters</li>
+      <li>Keep tire pressure optimal and check wear</li>
+      <li>Charge battery and clean terminals</li>
+      <li>Lubricate moving parts and store in shade</li>
+    </ul>
+
+    <h2>Why Tractors Matter</h2>
+    <ul>
+      <li>Boosts productivity in modern farming</li>
+      <li>Handles multiple tasks with various implements</li>
+      <li>Reduces manpower dependency</li>
+      <li>Essential for organic and mechanized agriculture</li>
+    </ul>
+
+        <a href="eqi.html" class="back-btn">← Back to Equipment</a>
+  </div>
+</div>
+<footer>
+  &copy; 2025 Agro Crops | Tractor Equipment & Modern Farming
+</footer>
+
+</body>
+</html>

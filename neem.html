@@ -1,0 +1,242 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Neem Cake | Agro Crops</title>
+
+  <!-- Fonts & Icons -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css"/>
+  <link href="https://fonts.googleapis.com/css2?family=Segoe+UI&display=swap" rel="stylesheet"/>
+  <script src="https://unpkg.com/scrollreveal"></script>
+
+  <style>
+    body {
+      font-family: 'Segoe UI', sans-serif;
+      margin: 0;
+      background: #fff;
+      color: #333;
+    }
+
+    .container {
+      padding: 15px;
+      max-width: 768px;
+      margin: auto;
+    }
+
+    .product-image {
+      position: relative;
+      text-align: center;
+    }
+
+    .product-image img {
+      width: 100%;
+      height: 280px;
+      object-fit: contain;
+      border-radius: 10px;
+      box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+    }
+
+    .like-btn {
+      position: absolute;
+      top: 15px;
+      right: 15px;
+      font-size: 24px;
+      color: #ccc;
+      cursor: pointer;
+    }
+
+    .like-btn.liked {
+      color: red;
+    }
+
+    .product-title {
+      font-size: 24px;
+      font-weight: bold;
+      margin-top: 15px;
+    }
+
+    .rating {
+      color: #f39c12;
+      margin: 5px 0;
+    }
+
+    .price {
+      font-size: 22px;
+      color: #2e7d32;
+      font-weight: bold;
+      margin-top: 10px;
+    }
+
+    .price del {
+      font-size: 16px;
+      color: #888;
+      margin-left: 10px;
+    }
+
+    .desc {
+      margin-top: 20px;
+      line-height: 1.6;
+    }
+
+    .btn-group {
+      position: fixed;
+      bottom: 0;
+      left: 0;
+      width: 100%;
+      display: flex;
+      background: white;
+      border-top: 1px solid #ddd;
+      z-index: 100;
+    }
+
+    .btn {
+      flex: 1;
+      padding: 15px;
+      border: none;
+      background: #4caf50;
+      color: white;
+      font-weight: bold;
+      font-size: 16px;
+      cursor: pointer;
+      transition: background 0.3s ease;
+    }
+
+    .btn:hover {
+      background: #388e3c;
+    }
+
+    .buy-btn {
+      background: #ff5722;
+    }
+
+    .buy-btn:hover {
+      background: #e64a19;
+    }
+
+    footer {
+      padding: 15px;
+      font-size: 13px;
+      text-align: center;
+      background: #f1f1f1;
+      margin-top: 60px;
+    }
+
+    @media (max-width: 500px) {
+      .product-title {
+        font-size: 20px;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <div class="container">
+    <!-- Product Image & Like -->
+    <div class="product-image reveal">
+      <img src="https://th.bing.com/th/id/OIP.Nyc5m9hH3YFCfauzWTSvXQAAAA?w=295&h=141&c=7&r=0&o=7&dpr=1.3&pid=1.7&rm=3" alt="Neem Cake Fertilizer">
+      <i class="fas fa-heart like-btn" id="likeBtn"></i>
+    </div>
+
+    <!-- Product Info -->
+    <div class="reveal">
+      <div class="product-title">Neem Cake Organic Fertilizer</div>
+      <div class="rating">★★★★☆ 4.7 | 1,050 Ratings</div>
+      <div class="price">₹159 <del>₹260</del></div>
+
+      <div class="desc">
+        <h4>Product Details</h4>
+        <p>
+          Neem cake is a natural fertilizer made from neem seed residues after oil extraction. It is rich in nitrogen, phosphorous, potassium, and sulfur. Also acts as a natural pest repellent and enhances soil fertility.
+        </p>
+
+        <h4>How to Use</h4>
+        <ul>
+          <li>Apply 250–500 grams per plant before sowing</li>
+          <li>Mix well with soil or compost</li>
+          <li>Use around fruit trees, vegetables, and flowers</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+
+  <!-- Sticky Button Bar -->
+  <div class="btn-group">
+    <button class="btn" onclick="addToCart()"><i class="fas fa-cart-plus"></i> Add to Cart</button>
+    <button class="btn buy-btn" onclick="buyNow()"><i class="fas fa-bolt"></i> Buy Now</button>
+  </div>
+
+  <footer>© 2025 Agro Crops — All rights reserved.</footer>
+
+  <!-- Script -->
+  <script>
+    ScrollReveal().reveal('.reveal', {
+      delay: 100,
+      distance: '40px',
+      duration: 1000,
+      origin: 'bottom'
+    });
+
+   const likeBtn = document.getElementById('likeBtn');
+const productId = 'neemcake';
+
+let wishlist = JSON.parse(localStorage.getItem('wishlist')) || [];
+if (wishlist.includes(productId)) likeBtn.classList.add('liked');
+
+likeBtn.addEventListener('click', () => {
+  wishlist = JSON.parse(localStorage.getItem('wishlist')) || [];
+  if (wishlist.includes(productId)) {
+    wishlist = wishlist.filter(id => id !== productId);
+    likeBtn.classList.remove('liked');
+  } else {
+    wishlist.push(productId);
+    likeBtn.classList.add('liked');
+  }
+  localStorage.setItem('wishlist', JSON.stringify(wishlist));
+});
+
+
+    function addToCart() {
+      let cart = JSON.parse(localStorage.getItem('cart')) || [];
+      const existing = cart.find(p => p.id === productId);
+      if (!existing) {
+        cart.push({
+          id: productId,
+          name: "Neem Cake Organic Fertilizer",
+          price: 199,
+          quantity: 1,
+          image: "https://5.imimg.com/data5/SELLER/Default/2021/10/UN/GJ/AK/119106019/neem-cake-fertilizer-500x500.jpg"
+        });
+        localStorage.setItem('cart', JSON.stringify(cart));
+        alert("✅ Added to cart!");
+      } else {
+        alert("🛒 Already in cart!");
+      }
+    }
+
+    function buyNow() {
+      addToCart();
+      window.location.href = 'cart.html';
+    }
+     let cart = JSON.parse(localStorage.getItem('cart')) || [];
+const existing = cart.find(p => p.id === productId);
+if (!existing) {
+  cart.push({ id: productId, name: "Neem Cake", price: 159, quantity: 1, image: "..." });
+  localStorage.setItem('cart', JSON.stringify(cart));
+}
+function buyNow() {
+  const product = {
+    id: productId,
+    name: "Neem Cake",
+    price: 159,
+    quantity: 1,
+    image: "https://..." // image link
+  };
+
+  localStorage.setItem('checkoutProduct', JSON.stringify(product));
+  window.location.href = 'checkout.html';
+}
+
+  </script>
+</body>
+</html>

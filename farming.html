@@ -1,0 +1,325 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Farm | Organic Agro Crops</title>
+  <style>
+    /* Animations */
+    @keyframes fadeInUp {
+      0% { opacity: 0; transform: translateY(30px); }
+      100% { opacity: 1; transform: translateY(0); }
+    }
+
+    .animate {
+      opacity: 0;
+      animation: fadeInUp 0.8s ease forwards;
+    }
+
+    body {
+      background: linear-gradient(to bottom right, #f1fdf5, #e9f5e1);
+      font-family: 'Segoe UI', sans-serif;
+      color: #2e4d2e;
+      margin: 0;
+      padding: 0;
+    }
+
+    header {
+      background-color: #8dc63f;
+      color: white;
+      text-align: center;
+      padding: 25px 10px;
+      
+    }
+
+    h1, h2, h3 {
+      margin: 20px 0 10px;
+    }
+
+
+  nav {
+    background-color: #c6e5b1;
+    padding: 8px 20px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    border-radius: 0 0 12px 12px;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.05);
+  }
+
+  .hamburger {
+      font-size: 24px;
+      cursor: pointer;
+      background-color: #aed581;
+      border-radius: 6px;
+      padding: 6px 14px;
+    }
+  .hamburger:hover {
+    background-color: #8bc34a;
+    transform: scale(1.1);
+  }
+
+  .search-box {
+    flex: 1;
+    display: flex;
+    justify-content: center;
+    gap: 10px;
+    align-items: center;
+  }
+
+  .search-box input[type="text"] {
+    padding: 8px 12px;
+    font-size: 15px;
+    width: 250px;
+    border: 1px solid #ccc;
+    border-radius: 8px;
+    box-shadow: inset 0 1px 3px rgba(0, 0, 0, 0.05);
+  }
+
+  .search-box button[type="button"] {
+    padding: 8px 16px;
+    font-size: 15px;
+    background-color: #74b04e;
+    color: white;
+    border: none;
+    border-radius: 8px;
+    cursor: pointer;
+    transition: background-color 0.3s ease;
+  }
+
+  .search-box button[type="button"]:hover {
+    background-color: #5c943e;
+  }
+
+  .links {
+    display: none;
+    flex-direction: column;
+    position: absolute;
+    top: 52px;
+    right: 10px;
+    background-color: #dcedc8;
+    border-radius: 6px;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.15);
+    padding: 10px;
+    z-index: 1000;
+  }
+
+  .links a {
+    margin: 6px 0;
+    color: #2f4e2f;
+    text-decoration: none;
+    font-weight: bold;
+  }
+
+  .links.show {
+    display: flex;
+  }
+
+
+
+    input[type="text"] {
+      padding: 10px;
+      font-size: 16px;
+      width: 300px;
+      border: 1px solid #ccc;
+      border-radius: 8px;
+      box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+    }
+
+    button[type="submit"] {
+      padding: 10px 20px;
+      font-size: 16px;
+      background-color: #74b04e;
+      color: white;
+      border: none;
+      border-radius: 8px;
+      cursor: pointer;
+      box-shadow: 0 2px 5px rgba(0,0,0,0.2);
+    }
+
+    button[type="submit"]:hover {
+      background-color: #5c943e;
+    }
+
+    .section {
+      margin: 40px auto;
+      max-width: 960px;
+      padding: 0 20px;
+    }
+
+    .section img {
+      margin: 20px 0;
+      border-radius: 12px;
+      box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+      width: 100%;
+      max-width: 400px;
+      height: auto;
+    }
+
+    p {
+      line-height: 1.8;
+      font-size: 17px;
+      text-align: center;
+    }
+
+    .info-box {
+      background-color: #e8f5e9;
+      padding: 20px;
+      border-left: 5px solid #74b04e;
+      margin: 20px 0;
+      border-radius: 8px;
+      text-align: left;
+    }
+
+    ul {
+      padding-left: 1.2em;
+    }
+   .main-header {
+
+  color: white;
+  padding: 20px 30px;
+  display: flex;
+  align-items: center;
+  justify-content: flex-start;
+  gap: 30px;
+ 
+  flex-wrap: wrap;
+}
+
+.main-header img {
+  height: 70px;
+  width: auto;
+  border-radius: 8px;
+}
+
+.welcome-text {
+  text-align: center;
+  flex: 1;
+}
+
+.welcome-text h1 {
+  margin: 0;
+  font-size: 26px;
+  font-family: 'Georgia', serif;
+  letter-spacing: 1px;
+}
+
+.welcome-text p {
+  margin: 6px 0 0;
+  font-size: 15px;
+  font-style: italic;
+}
+
+
+  </style>
+</head>
+
+<body>
+ <header>
+   <header class="main-header">
+  <img src="C:\Users\Shrushti\OneDrive\Pictures\editlogo .png" alt="Agro Crops Logo">
+  <div class="welcome-text">
+    <h1>Welcome to Our Organic Farm</h1>
+    <p>Empowering nature with sustainable farming techniques</p>
+  </div>
+</header>
+
+  </header>
+
+  <nav>
+    <div class="hamburger" onclick="toggleMenu()">☰</div>
+  <div class="search-box">
+    <input type="text" id="searchInput" placeholder="How to do Organic Farming...">
+    <button type="button" onclick="handleSearch()">Search</button>
+  </div>
+  <div class="links" id="nav-links">
+     <a href="hom.html">Home</a>
+    <a href="abou.html">About</a>
+ 
+    <a href="tech.html">Techniques</a>
+    <a href="con.html">Contact</a>
+
+  </div>
+  </nav>
+
+  <!-- What is Organic Farming -->
+<section class="section animate">
+  <h2>🌿 What is Organic Farming?</h2>
+  <img src="https://th.bing.com/th/id/OIP.2HL-zhS54qYiIj-8_gFnEwHaE8?w=302&h=200&c=7&r=0&o=7&dpr=1.3&pid=1.7&rm=3" alt="Organic Farm">
+  <p>
+    Organic farming is a holistic production system that enhances the health of the agro-ecosystem, including biodiversity, soil fertility, and biological activity. It avoids synthetic inputs and instead relies on compost, crop rotation, and green manure to maintain productivity and sustainability.
+  </p>
+</section>
+
+<!-- Summary Section -->
+<section class="section animate">
+  <h2>📋 Key Principles of Organic Farming</h2>
+  <div class="info-box">
+    <ul>
+      <li>✅ Protect the environment and biodiversity</li>
+      <li>✅ Use only natural fertilizers and biological pest control</li>
+      <li>✅ Maintain healthy soil and reduce pollution</li>
+      <li>✅ Ensure animal welfare and ethical treatment</li>
+      <li>✅ Produce clean, chemical-free food</li>
+    </ul>
+  </div>
+  <p>
+    Organic farming practices strictly avoid the use of GMOs, synthetic pesticides, and artificial fertilizers. Though yields may be slightly lower, the produce is safer and better for both humans and the planet.
+  </p>
+</section>
+
+<!-- Benefits Section -->
+<section class="section animate">
+  <h2>🌱 Benefits of Organic Farming</h2>
+  <p style="text-align: left; max-width: 800px; margin: auto;">
+    <strong>✔ Healthier Soil:</strong> Builds natural soil structure and fertility.<br><br>
+    <strong>✔ Safer Food:</strong> Free from harmful chemical residues.<br><br>
+    <strong>✔ Eco-Friendly:</strong> Reduces pollution and conserves water.<br><br>
+    <strong>✔ Supports Biodiversity:</strong> Preserves natural flora and fauna.<br><br>
+    <strong>✔ Economic Boost:</strong> Attracts premium pricing and loyal consumers.
+  </p>
+</section>
+
+
+  <script>
+    function handleSearch() {
+      const input = document.getElementById("searchInput").value.toLowerCase().trim();
+       if (input.includes("sugarcane") || input.includes("suger cane") || input.includes("sugarcane farming")||input.includes("How to do sugarcane farming")) {
+        window.location.href = "suger.html";
+      } else if (input.includes("wheat")|| input.includes("wheat farming") || input.includes("Wheat")|| input.includes("How to do sugarcane farming")) {
+        window.location.href = "whe.html";
+      } else if (input.includes("rice")||  input.includes("Rice farming")  || input.includes("Rice")|| input.includes("How to do rice farming")) {
+        window.location.href = "rice.html";
+      } else if (input.includes("soyabean") ||input.includes("Soyabean")  || input.includes("Soybean farming")|| input.includes("How to do Soybean farming")) {
+        window.location.href = "soybean.html";
+      } else if (input.includes("chilli") || input.includes("Chilli farming")  || input.includes("Chilli")|| input.includes("How to do chilli farming")) {
+        window.location.href = "chil.html";
+      } else if (input.includes("maize") || input.includes("Maize farming")  || input.includes("Maize")|| input.includes("How to do maize farming")) {
+        window.location.href = "maziz.html";
+      }  else if (input.includes("cotton") || input.includes("Cotton farming")  || input.includes("Cotton")|| input.includes("How to do cotton farming")) {
+        window.location.href = "cotton.html";
+      } else if (input.includes("groundnut") || input.includes("Groundnut farming")  || input.includes("Groundnut")|| input.includes("How to do groundnut farming")) {
+        window.location.href = "groundnut.html";
+      } else if (input.includes("tur") || input.includes("Tur farming")  || input.includes("Tur")|| input.includes("How to do tur farming")) {
+        window.location.href = "tur.html";
+      }else if (input.includes("bajra") || input.includes("Bajra farming")  || input.includes("Bajra")|| input.includes("How to do bajra farming")) {
+        window.location.href = "bajra.html";
+      } 
+        else {
+        alert("No information available for: " + input);
+      }
+    }
+
+    function toggleMenu() {
+      document.getElementById("nav-links").classList.toggle("show");
+    }
+
+    // Trigger animations when page loads
+    window.addEventListener("DOMContentLoaded", () => {
+      const animated = document.querySelectorAll(".animate");
+      animated.forEach((el, i) => {
+        el.style.animationDelay = `${0.3 + i * 0.2}s`;
+      });
+    });
+  </script>
+</body>
+</html>

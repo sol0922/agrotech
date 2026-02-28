@@ -1,0 +1,297 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Equipments | Agro Crops</title>
+  <style>
+    @keyframes fadeSlideUp {
+  0% {
+    opacity: 0;
+    transform: translateY(40px);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.card {
+  opacity: 0;
+  transform: translateY(40px);
+  transition: all 0.5s ease-out;
+}
+
+.card.animate {
+  animation: fadeSlideUp 0.6s ease-out forwards;
+}
+
+    body {
+      margin: 0;
+      font-family: 'Segoe UI', sans-serif;
+      background-color: #f3fff0;
+      color: #2e4d2e;
+    }
+    header {
+      background: linear-gradient(to right, #8dc63f, #558b2f);
+      padding: 20px;
+      text-align: center;
+      color: white;
+    }
+
+    .main-header {
+      display: flex;
+      align-items: center;
+      gap: 20px;
+      padding: 10px 30px;
+    }
+
+    header img {
+      height: 70px;
+      width: auto;
+      border-radius: 8px;
+    }
+
+    .welcome-text {
+      text-align: center;
+      flex: 1;
+    }
+
+    .welcome-text h1 {
+      margin: 0;
+      font-size: 26px;
+      font-family: 'Georgia', serif;
+      letter-spacing: 1px;
+    }
+
+    .welcome-text p {
+      margin: 6px 0 0;
+      font-size: 15px;
+      font-style: italic;
+    }
+    nav {
+      background-color: #d8f3c5;
+      padding: 12px 20px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      position: relative;
+    }
+   .search-bar button {
+  background-color: #4caf50;
+  color: white;
+  padding: 10px 20px;
+  border: none;
+  margin-left: 10px;
+  border-radius: 8px;
+  font-size: 16px;
+  cursor: pointer;
+  transition: background-color 0.3s ease, transform 0.2s ease;
+}
+
+.search-bar button:hover {
+  background-color: #388e3c;
+  transform: scale(1.05);
+}
+
+    input[type="text"] {
+      padding: 10px;
+      width: 60%;
+      border: 2px solid #4caf50;
+      border-radius: 10px;
+      font-size: 16px;
+    }
+    .hamburger {
+      font-size: 24px;
+      cursor: pointer;
+      background-color: #b2df8a;
+      border-radius: 6px;
+      padding: 6px 14px;
+    }
+    .links {
+      display: none;
+      flex-direction: column;
+      position: absolute;
+      top: 60px;
+      right: 10px;
+      background-color: #ecf9e3;
+      border-radius: 6px;
+      box-shadow: 0 2px 8px rgba(0,0,0,0.15);
+      padding: 10px;
+      z-index: 1000;
+    }
+    .links a {
+      margin: 6px 0;
+      color: #2f4e2f;
+      text-decoration: none;
+      font-weight: bold;
+    }
+    .links.show {
+      display: flex;
+    }
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+      gap: 30px;
+      padding: 40px;
+    }
+    .card {
+      background-color: white;
+      border-radius: 12px;
+      box-shadow: 0 6px 14px rgba(0,0,0,0.1);
+      padding: 20px;
+      transition: transform 0.3s ease;
+      text-align: center;
+    }
+    .card:hover {
+      transform: translateY(-6px);
+    }
+    .card img {
+      width: 100%;
+      height: 160px;
+      object-fit: cover;
+      border-radius: 8px;
+    }
+    .card h3 {
+      margin-top: 15px;
+      color: #4a6d2c;
+    }
+    .card p {
+      color: #5a5a5a;
+      font-size: 14px;
+      margin-top: 10px;
+    }
+    .view-button {
+      display: inline-block;
+      margin: 15px 0 0;
+      padding: 10px 20px;
+      background-color: #7ec850;
+      color: white;
+      text-decoration: none;
+      border-radius: 8px;
+      transition: background-color 0.3s ease;
+    }
+
+    .view-button:hover {
+      background-color: #689f38;
+    }
+
+    .highlight-box {
+      background-color: #f1f8e9;
+      padding: 20px;
+      border-radius: 12px;
+      box-shadow: 0 2px 8px rgba(0,0,0,0.05);
+      margin: 30px;
+    }
+  </style>
+  
+</head>
+<body>
+ <header class="main-header">
+  <img src="C:\Users\Shrushti\OneDrive\Pictures\editlogo .png" alt="Agro Crops Logo">
+  <div class="welcome-text">
+    <h1>Farming Equipments</h1>
+    <p>Modern & Traditional Tools That Empower Farmers</p>
+  </div>
+</header>
+
+
+
+
+ <nav>
+  <div style="display: flex; gap: 20px; align-items: center;">
+    <div class="hamburger" onclick="toggleMenu()">☰</div>
+    <div class="search-bar">
+      <input type="text" id="searchInput" placeholder="Search Tools..." onkeyup="filterEquipments()">
+      <button type="button" onclick="filterEquipments()">Search</button>
+    </div>
+  </div>
+  <div class="links" id="nav-links">
+     <a href="hom.html">Home</a>
+    <a href="abou.html">About</a>
+  
+    <a href="tech.html">Techniques</a>
+    <a href="con.html">Contact</a>
+    
+  </div>
+</nav>
+
+
+  <div class="grid">
+    <div class="card">
+      <img src="https://th.bing.com/th/id/OIP.NTcwRVFseJHokWLUu-k4lAHaFj?w=263&h=197&c=7&r=0&o=7&dpr=1.3&pid=1.7&rm=3" alt="Tractor">
+      <h3>Tractor</h3>
+      <p>Used for ploughing, planting, cultivating. Essential for large scale farming.</p>
+      <a href="tra.html" class="view-button">View More</a>
+
+    </div>
+    <div class="card">
+      <img src="https://th.bing.com/th/id/OIP.5G3Y87lA5SCNfDEfq8qUFQHaFe?w=252&h=186&c=7&r=0&o=7&dpr=1.3&pid=1.7&rm=3" alt="Plough">
+      <h3>Plough</h3>
+      <p>Primary tillage tool to break up soil and prepare seed beds.</p>
+      <a href="Plo.html" class="view-button">View More</a>
+    </div>
+    <div class="card">
+      <img src="https://th.bing.com/th/id/OIP.Y4svjsDNBhWwpfMTNfI3NAHaDh?w=323&h=166&c=7&r=0&o=7&dpr=1.3&pid=1.7&rm=3" alt="Irrigation Tools">
+      <h3>Irrigation System</h3>
+      <p>Used for watering crops efficiently, includes drip and sprinkler systems.</p>
+      <a href="irri.html" class="view-button">View More</a>
+    </div>
+    <div class="card">
+      <img src="https://th.bing.com/th/id/OIP.B7N3lvnMkqhqOm-JXNBb9gHaF_?w=229&h=185&c=7&r=0&o=7&dpr=1.3&pid=1.7&rm=3" alt="Thresher">
+      <h3>Thresher</h3>
+      <p>Separates grain from stalks and husks. Saves time and labor during harvest.</p>
+      <a href="thr.html" class="view-button">View More</a>
+    </div>
+    <div class="card">
+      <img src="https://th.bing.com/th/id/OIP.v-krm1oXKnrFlZRbzzVnvQHaG5?w=183&h=180&c=7&r=0&o=7&dpr=1.3&pid=1.7&rm=3" alt="Sprayer">
+      <h3>Crop Sprayer</h3>
+      <p>Used for spraying pesticides or fertilizers on crops uniformly.</p>
+      <a href="sprayer.html" class="view-button">View More</a>
+    </div>
+    <div class="card">
+      <img src="https://th.bing.com/th/id/OIP.H56b0ZjAZyCRZHA3B8RX3wHaDq?w=420&h=173&c=7&o=7&dpr=1.3&pid=1.7&rm=3&retry=2" alt="Hoe">
+      <h3>Hand Hoe</h3>
+      <p>Simple tool for weeding, soil shaping, and removing debris.</p>
+      <a href="han.html" class="view-button">View More</a>
+    </div>
+    
+  </div>
+  <script>
+    function toggleMenu() {
+      document.getElementById('nav-links').classList.toggle('show');
+    }
+  
+    
+  function filterEquipments() {
+  const input = document.getElementById('searchInput').value.toLowerCase();
+  const cards = document.getElementsByClassName('card');
+
+  for (let i = 0; i < cards.length; i++) {
+    const name = cards[i].getElementsByTagName('h3')[0].textContent.toLowerCase();
+    if (name.includes(input)) {
+      cards[i].style.display = '';
+    } else {
+      cards[i].style.display = 'none';
+    }
+  }
+}
+  
+   function revealOnScroll() {
+  const cards = document.querySelectorAll('.card');
+  const windowHeight = window.innerHeight;
+
+  cards.forEach(card => {
+    const cardTop = card.getBoundingClientRect().top;
+    if (cardTop < windowHeight - 100) {
+      card.classList.add('animate');
+    }
+  });
+}
+
+window.addEventListener('scroll', revealOnScroll);
+window.addEventListener('load', revealOnScroll);
+
+
+  </script>
+</body>
+</html>

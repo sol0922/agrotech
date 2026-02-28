@@ -1,0 +1,243 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Bio Fertilizer | Agro Crops</title>
+
+  <!-- Icons & Fonts -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css"/>
+  <link href="https://fonts.googleapis.com/css2?family=Segoe+UI&display=swap" rel="stylesheet"/>
+  <script src="https://unpkg.com/scrollreveal"></script>
+
+  <style>
+    body {
+      font-family: 'Segoe UI', sans-serif;
+      margin: 0;
+      background: #fff;
+      color: #333;
+    }
+
+    .container {
+      padding: 15px;
+      max-width: 768px;
+      margin: auto;
+    }
+
+    .product-image {
+      position: relative;
+      text-align: center;
+    }
+
+    .product-image img {
+      width: 100%;
+      height: 280px;
+      object-fit: contain;
+      border-radius: 10px;
+      box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+    }
+
+    .like-btn {
+      position: absolute;
+      top: 15px;
+      right: 15px;
+      font-size: 24px;
+      color: #ccc;
+      cursor: pointer;
+    }
+
+    .like-btn.liked {
+      color: red;
+    }
+
+    .product-title {
+      font-size: 24px;
+      font-weight: bold;
+      margin-top: 15px;
+    }
+
+    .rating {
+      color: #f39c12;
+      margin: 5px 0;
+    }
+
+    .price {
+      font-size: 22px;
+      color: #2e7d32;
+      font-weight: bold;
+      margin-top: 10px;
+    }
+
+    .price del {
+      font-size: 16px;
+      color: #888;
+      margin-left: 10px;
+    }
+
+    .desc {
+      margin-top: 20px;
+      line-height: 1.6;
+    }
+
+    .btn-group {
+      position: fixed;
+      bottom: 0;
+      left: 0;
+      width: 100%;
+      display: flex;
+      background: white;
+      border-top: 1px solid #ddd;
+      z-index: 100;
+    }
+
+    .btn {
+      flex: 1;
+      padding: 15px;
+      border: none;
+      background: #4caf50;
+      color: white;
+      font-weight: bold;
+      font-size: 16px;
+      cursor: pointer;
+      transition: background 0.3s ease;
+    }
+
+    .btn:hover {
+      background: #388e3c;
+    }
+
+    .buy-btn {
+      background: #ff5722;
+    }
+
+    .buy-btn:hover {
+      background: #e64a19;
+    }
+
+    footer {
+      padding: 15px;
+      font-size: 13px;
+      text-align: center;
+      background: #f1f1f1;
+      margin-top: 60px;
+    }
+
+    @media (max-width: 500px) {
+      .product-title {
+        font-size: 20px;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <div class="container">
+    <!-- Product Image & Like -->
+    <div class="product-image reveal">
+      <img src="data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQABAAD/2wCEAAkGBxMTEhUTExMVFRUXFxYYGBYYFxcWGxgaFxoYGBgYFRoYHyggGB4oHxgaIjEiJSkrLjIuGh8zODMtNygtMCsBCgoKDg0OGhAQGi0lHSUtLTAtLS0rLS0tLS0tLS4tLS0vLSstLS0vKystLSsuLS0tLS0tLS0tKy0rLS0tLS0tLf/AABEIAKsBJwMBIgACEQEDEQH/xAAcAAAABwEBAAAAAAAAAAAAAAAAAQIDBAUGBwj/xABIEAACAQMDAQUFBAgEBAMJAQABAhEAAyEEEjFBBRMiUWEGMnGBkUKh0fAHFCNSU5KxwTNicuEVgrLxNXPCFiU0Q1R0daKzJP/EABoBAQEBAQEBAQAAAAAAAAAAAAABAgMEBQb/xAAwEQACAgECBAQDCAMAAAAAAAAAAQIRAxIhBDFBYRMiUXEygbEFFEKRocHR8FLh8f/aAAwDAQACEQMRAD8A1S6u3/ET+dfxpY1dr+Jb/nX8axHZtkPetI3DXEUx5MwBj61r+1fZvSRqksm6t3TIHO4qVYbd0Drxjpnzr3Sgoumz4WLjsuSLlGK279rJa6y1/Ft/zr+NLGstfxbf86/jUC17J2WvadJdUbTd/czJMbcLjGWFVnb3Zmn/AFa1qtN3io7m2UuQSCNxBEH/ACnqeRxUSi3Vm58VnhFycVt39v5RpBrbX8W3/Ov40oa2z/Ft/wA6/jVDoezdGmit6nULeYu7J+zI5BaMMR0WnLHZ2gGl/Wri3yjXnRQpXcB4iu4ExwM5qNLuFxeV9I8r5vl+Refr1n+Lb/nX8aA11n+Lb/nX8aotB2doWsX9U63+6S6EUArv2kJyJgmWPXinz7PaO3rBp7nfOLq22skFRtDbwRcOOq4gUqPcq4rM0nUd+763XTrRb/r9n+Lb/nX8aMa+z/Ft/wA6/jVRY7C0VzV3NOi3h3Vu8XLMMsjIF2kdMtzHSqTtnsq3b0ukvLO68rl5MjG2IHTmqoxbok+LzRi5aVS7vo0vTubQa6z/ABrf86/jRjX2f41r+dfxrK3+zNNas6O9cFwrdFw3QpE4Hh2TAGSKn3ew9E1vTXLa3l7++qBXYSUkhjAmPj6io1HuWPFZnaqN7Pm+tdu5ef8AELP8a1/Ov40P+IWf41r+dfxrMdt6LQW7jWLaX+9Dou4lSnvLu6z7pPTmrHtH2Y0ZbUWbRvLes2+8liCjeHdHn1Hl86VHuX7zmdpKLru+e+3LnsW3/ELP8a1/Ov40u1q7bGFuIx8gyk/QGqC17P6JFsWr7ut29a7wXdyrbQxMGfp6+kiqX2PWNYgx9vjj3W4q6U02mZ++ZIzjGUVu62fLl/J0CKEU5FHtrjZ9OhqKEU7FDbSxQ1FCKdihFLFDW2hFOxQilihnbRbafiiilihnZRbKf20W2rYoY20RWnytFFLFEcrSSlSCtJK0shGZaQy1JK0grVsEVkpplqYwplkoCIyUKeZaOhKMN2J/8TY/861/1rXQ+1L63W7RsLbFt1tBmuqRNyEB2vI4zHPE1g9J2bqbbpcFhyUZWAKmJUgifpWg7Q7Z111LijSrb70Q7pbYMwiIJJPTFdsi1STR8HhJPHjkpJ/k99mvkaLRf4+n/wDxx/rbrJaz/wAHsf8A3Lf9N2nV7S14uWbi6cg2rfdAbGhl8nz6DiOKZ7bu6zUKlv8AVe6toSRbt2yBJ6n6n6mswi01/fU65sqnGVJ3TXJ9dP8ABZabUWE7KsHUWTeXvnAUOUgzczI9JHzoaPWWrXZaNcsC8p1DAIWKwTvIMweAI+dU123q20yaY6dtiOXB2tuJO7BzEeI9Kndl63WWbIsfqS3EDFh3ltmyfnFVx2+fqZhkepbNeSr03vt23JPYOosDs7VPetFrR1APdqxEA93tAYRxj6U/2sp/4vpjMqy2mQRG1fGAv1BPzqp1NzWPavWRpNqXXW4QqMNpXbhBMAeAfU0rU39c+os6g6U77SqoARoIUsROZ+0amndv36l8TyxjT20/hfRu/wBOhaez/wD4prf9Go//AKJVV7S//Adn/wCi5/6aGiu623qLuoGmJa6HDAq0DeQxjM9KlaTtDWJat2ToEuLbEKblpmP9atNNP269hqUscoNNXf4X1kn+wO09G17S9mWl5fevwkrJ+Qk/Kh2lrVbtPTWbf+Hp3tWlHqrDcfjIA/5aKx2hrkNgjSf4AuBBseP2mDOenSKGp12rYow0FtGS4tzclpgSVMwTPB61Kf16+pW4tWrvy35Xuopbfn+wj2r11ptWba6dUuLfQteDEl/MFYxyOvStN2m9truut2lKaj9XBa6SSGXYPCBPhxAkD16VnO0tdrLwM6C2rFlbetpg8qwb3pnMQfSkfruv7+9f/VTuvW+7YbHgCAJGZnFTTaXbv7G1l0yk6bt/41Sp9ue63JXZlg6i2mg1abLgtd5prsgkLGA0HiBx1A6EA1Rex6RrEB5HeD6K1WtjtzXWkt2zpl7wL3Vq61slwI90HqYH3Zmo/sn2VfTVI9y06rDyzA9VPJ+NbVpSs4UpZMWlNtNW2um1J+3r6G72Ue2lxQrzH6AZLrMbgD5SJ+lG8Dkx8cUzrOzbdzLDMRIMH5+dUmr9lm5t3j6Bh/cfhXmy5M0fhhfzBoVdTwQfn5c0T3EAksACYkmM81htV2PqrPi8RHEoSfrGfuqtFxgYyPMfj1rxT+0pw2ljplo6PY1dtyArSSJjIMDGZp8rXNk1jyCCZUyD1EcVeaD2pcCLih/X3T6T0+6mH7Vg9sioUawrWTX2qZLjLdt4DEeEjcsYOOG49PnWj7O7SS6BGGiSPL8aqPaT2f7ybtvLfaXz9V9fSvRxGTJKCyYHy/UFtoNbbvLutsGHXoQfIg5FSStcy0Gruad+8tk495ejDyb78+ldE7J7QS/bFxCM8iZKnqDV4TjFmVPaQaJG2iIp6KIivaQYK0krT5WkEUAwVpBWpDLSCKCiMy02wqUVpplqpmSMy0KdZaFatAlAUsLSwlLC1zNDYWlhaXFGBQCQtHFK20oLQCQKPbS9tCKgExRxSoo4oBEUcUqKEUFCYoRSoo6ChtrQMEgGDI9DBEjywSPmaVFKoUstCYoRSooRSxQmKEUuKEUsUJ21A1fY1m4xZ0knkyw9OhqxihFZlGMlUlYMh217JiN2nU7gfdnHxBYyPvrNXtO6GLqMp8yNvHxwa6pFEySIIkeRzXz8/wBm48juO30Kc30NxlYMpjyI+/8ArW87Nu77SseYjmZjBP3VH1HYljJCrbY8EYE/6Zg/nipHZtzwi2QA6gYGQw/fQ/aB+7rU4Ph58PNpvZ/UMovaHsOW7y2Pfwy+vIb5kQfiPWj9mexblhnuOQqkZXGYyGY9Iz9a0OtaFnyZP+pZqDqV/WHezJFpPDdIwXYgE2weihSNxGTuAxBrs+Fgsvirn6dxWxXX/ai2xK2WVo5cmBjkqDlvjxUE9rX28S7o8wA33LOPurU6TsyzaEW7SL8FE/M8n51KNJYMuTec69hsYJfaS4hgtMdG+uetWei9q7TYuDZ/mEkfiPvrTd2JmMmmr2kRveRW+Kg/1qw4fND4cl+6/wBkGdPfS4NyMGHmCD/2pZWmV7KsgyttVPmvh/6Yp9bQHH4/1r1xcq81fIDRWm2WpTCkMtbIRGWjp1koUJRJApUUqKMCslCApYWjFNarULbRrlxgqICzMeABzSy0OihFYDW/pAuAsbNtCgaBvDAkQTJIPkp4H1oW/bu+zMq27WCwHhfOwwxHj85HyNcfHhdWWjoEUIql9mvaBdSNrQt0ZKjhh5rP3ir0LXVNMUJowtKim9VfW2jXHYKqiST0FUC4oRWRse2wdvCgCdJndHUmD+fWKHavtZdsjdttlSfDCseQOfH8fuqWU10UcVSey/tGupWGGy5+7kBxzuTdkj8Kv6oERQ20uiZgBJMAZJOI9TQCdtHtrJ9p+17Ak2Le9F5fYzT8PEoA+Jqrue3OpUkNasg58MPK+QY7uc+VcfHhdHJ5oo6BtobayXs17aLefurwW3cY+AiQrH93JMHyznjnnX10jJSVo3GakrQnbQ20qhWjQjbTOsvC2jOxwoJ/2qTTWpsB0ZG4YQakrrbmDn3aXbNy82fd6KJgfiagrqnAgMw5jPn5VO7b7GuacBmKsGJAImfniq7TvEE4+X9a/OZ/EUnq5guT7Q3TZ7m4AzFdrPlSOnqCeDI+gq59l9YpBtH3i1y5MjJdy7fQsfkB5Vl+9DDPIwK0vsf2dAN1smSqjyHUn1zXq4PNmnkSb/4DRxREU5tottfaA0RREU7FFFCUNFaSVp4ik7aChkiklaeIpJWiZKI5FCnWWhWrA4BSgKMClgVkqCVa5p7UdstqL62522k3Ntk+LLJ4o6wPo/mJPThXHdQx7+7H2gceRDc/MWz/AC/Xhn+GvVgbWBAHQAfICB9wo7gBBPUDnzAM7fUH+80wz0q1epOCcdJUSDdKuGWUYbTjEGBkfOumezHax1FrcwhlO1o4JgGR5c8Vy27dVV3EgAR95gfea6N7B2Slu6p6Oh3dGD2kcFfTxR8QamN6Wo2aZpBXJfav2guam4VEpaQwEnkz7zEZ3eWCBHxrrwFcG7a1ALFUg+IrPkSwE5BkSec8eld2ZF6O4VJ/dzGR194xMDqIHmeRVv2brgwNm54lY+HdJGMgMcx8fgetZ6/2Yu7cWICjaDIJwY3NyflzJ6ZqPprl22xAVGBMzyqgeoH9uRxUBaasmxe3ERcQ7lfcZ85AUyB8/TOa6t7G9uHV6fvHADqdrbZgkAGQCARM8dK5zds99YLEuXRc7dpJGD4cGccfaI4rYfopt210tzuuDd3EyWJLIhlpAYGIwcj4RQGzisL7Z9rl2uacGET38nxttDBWjhfEJHNbuuS+19yNbqIkeJJ/kQiPpzjE8zjlxDajscczqIfaD3rZFyyzFFVYCmNpAE7lGOc+VVOmv2yYbTgSZbYSkk8mMgGaN9UZ5K+TKSGE+RGPlmetMXtXrwD3N+z6F7FrvF44YCD8SPxr5P3aS+F/t9D3Y/tDBPGoZ4XXIj9uaFbV82xcBYKlzaQ4bYwxO1SB5c+uJro36NfaK9qEaxqIa5aUEXB9tSY8X+aevX5SeaWewWs3Tfv3i93xd47H33cgKBP+oDPn5RXQ/wBHWkCX7pA/+UoPx3SP/wBdtfQwyppXZ89Up+VbG+oUcUIr2noCihFHFCKAp/aPs030RVGQ8/AQRn0qjHsbcIk3EnGAD88/7VtIoRXnnw2OctUgZrT+x1pXDF2ZcSsASeskdPQfWl+xWbN6PdGr1YXr4VusoA9Btj5VoHcKCx4AJPwGTWf/AEfD/wB32G63A91v9V249xh9WIrUMUIPyqi9DQRREUqhXYgmipRFFFAIIpJFOkUgrQCIpJFOURFAMlaFOEUKEoWBRgUAKXQoQrkHtb2VdsXTImWLW2EAMNwJAJwDHIP9wa7ABUbtTs23ftm3cEqevVT0ZT0IrMoqSpkOJ2b6uJBAO4rBI5AkkenPwoAGavO0/YTVhyqW+8VWlLivbWeMwzAg4H9j1pr/ANiteSSbJ53Ze0TIYsJ/adJjpwPKK4NZI7VZSpJFxVCgEBvFIMnMqVIzkSNvBBnk46z7G9m3LFki5gsQQv7qhQoB9ccdKrvY32Q7j9reUd5MqmCEP7xjBb4YH9NjFbx42t3zKJFcW7U9m7mkvkMPeZiGA8BQthsiN4MSvIJ+1IrtlQe2OybWpt93dWRIZTwVZeGU9CPvBIOCa6stHAu2O0y9tiikFGyCSDtGNwAzmc590TEE1U9m6kq5kd2CMwTB4OAxzxODPxNbTX+wXaVu64tWxeUFytwPaUMNqgAq7iJG5TIIHQ8GqN/0bdqSCNI2cn9rpyVMmQf2ufP4EdZrJks/ZntJtybfGrfaXpEHbHl8QD0rrPsp2ENKl2Di7dN3afsblUFfgCDA6CBWc/Rt7BHRzfv/AOM2VtypFoZiSpILwSJBIHSugVTSQK5f+kHsu5bvvfIm1dK+IdG2hdrTxxjz45rqIWm9VpEuI1u4oZGEMp4IrM4qSozkx640efhePwA8oP8AUhRAkk+QJ6VZabSsSJYKOSGBR4gSArZ4PJAAnNX/AGz7A6i0906ZWvKV/Zw6W2XxCUJZh4o3DeIgHGeKLV+xPahIRNKFtiCQraWHOTBLPuYL5mBJMAACvM8bPKsNLzIjXe1FdmYXBtYyDEjasNgnG1fE7NOC6LMiugfo27Nujfqrg2JdWLSEknZuLbjPnjPX4AVW+x/6P7hcXNcm1UIK2JttvYRDXCkgqvQTzPAwem7a6Y8aTs7QhdMTQpWyhsrvZ3E0KVsoitLAVChFCKWBjWrNtwOSjf0NUX6OgP8Aheij/wCnt/0z99aG+0KxPABP0FZ39Gyx2Vov/IQ/XNL3Bo9tFFLoVolDdClkUmKGaCpNKoEUA2RSacpJFAIIoqUaKgJIs0fdV5FXtC4Tm45JM5Y/nmi/X2Ue+4EnAZsfDOIz9axqOmlHrHtSzeKDuCA24ElsCBmODyQFPoxgg1W3xrBAJtgShkEAwINweIxz4R6TMYrzHb7Vu57u9d8yO8YT5QAfvjyoX+0b107rly4xIgh2Z9w8s/ZgLjjFSyaT08q68kYswZkiSP8ALtzJEeeZ9KetrrNjyLe6Le2OJk9518oies9IrzstnVlEVrrqm0bUNxjtHAAEwBGIEU4nZusORePr+0uc01HN5cadWegNuuPRANynETtDeIAyRJAEYHLg8KSqy2sDLvFsJ4dxJEwJ3EZziM+c9K8+H2g7QsXZ7+9PEm6xEYWDukRHpVK2vvDJuXIgj3y2GHiEzkGAD5xmmo6KmrR6l1+p3oe4vWg4ZcllIhXG9W9CAQeucZqFpLmsjbutvtABeACxgEtEgAZIx1A6THmNrecweD5/OOv+1H+tEEifIYwPhBOaai0eou61pAO62CM7QME7WwTMxO36+mWSdaFAJt+UyoJIQcGYktPSvOlq1f3be97oCcF7gAMQcKDE5EfI0NL2XdujwkGGYACZwAxKiMYb8ax4iB6T1K6oM7WijqxGxWiEACZkcz+0+q9KZsay+NQLdxrYVZYxClkIYIYJkktkxgQPWvOOuv6my6Lca4AFkKLkhVMqAjKxEciAahNcDHkHBj7hyfhWtQo9Qdp9vWltsbd+wXV0Qg3Lfh8ShwZYAEKSc+VQ7naOrRTcdtMtuNwcuFBBIyCWgCCIMmesSAPNaXFEwCSOR4YjA55nPSnb2tLwHLbUwssSPgAcKPhzSy0ek7Gq1TGQ9ghmkeJSApURtg54JHnninGu60RLWBITPqY3wC3rC/fmK852LCuv+IinmDMkYGAqk/aj509quzbltEubp3CFINweCCCCSBtEdDAg1zeeCdNmtDPRVh9Y0z3YBV4KwRJUd2RkyJnpwflSba61V2jY8bvGxBJ8ZK4kfZj/AHrzo3bmqsFWW9cQ7dilbjqSoCjaBPugbYHwimNR27qGgnU3mgsBN5z1EiSfUV0Uk1aMtUeknbXzA7k4U9QMkzJmQB5wZ9Mwc66WxaAgbZEknwzuho6sfiBmDjzQna9/pfvMTyDddgMyJMkEDJ9JpJ1dwgkXXJz4tzY88zM4GcfdVslHqjTaxdn7R7YdFXvQHWEMSZ8h8Yqr1Xtr2enOqtHEnY3eQImTsnzH1ry8SRMQR6wTM/DOTTjs0eDJ8xMfGRjoPyMyy0er7Xa+nb3b9o8HFxesgdfMEfI05e7QspG+7bWeNzqJ+EmvJVi+fEGwR1455x1OR+YpxHBJHhwByAfTn8xSxR6Z9pe3bC6PUul+0xWxeI23EYyEPABzkj61K9k9KLeh0tsZCWLKz5wig/fXmC3pl8LsrSSCoA6AgliT9jjxcZMA5Id0msv6a+TauXFZGYoQ+0DcCTtBxOT059al7jTser9tDZXlS/23qm3br187iJXvXMmZG4T50w2sf7V1o6ne+B6yfurWolHrF4HJA+OKJc8QRnjPGDXk+/2lcdAjOzoMqpcsojAIViQSJMEDrTdrtK+m5UuXfGfERcZQTO6WA5M5nnmrqFHrTZRd2a8kv2m327lwsP8AOSPQcyMYj48UBqSYyxwepEdceXlU1E0nrbuzSI59OfTrnyxXktO0rimRcceZDEcdfyKZ/WHAI3mGbdAZvETyT0JzkmauoaT1vbIZQykMpEhgQQQeoI5oV5Y7J9oNTpku2rN1kF3YSwYiNpkMhPuzJnzmhTUNJTAxEmJ6AcHqB5fClKAeSc9I+/HwppVPmYPXp9DS12gEZg4yefKss0BFUA9TwCPDHnPUxWq9meyMC5cHi6A4+Bkcn+lZYRt8ME8RAHp1585rpns8fCoMwR8qzJ0jy8VkcYpLqT7eitlgLjKrECAZjPr0q1fs0ohC7d0YmSJ6THSoXtJ2cVVLyYx4j0xHvfKPpWh9n9Ql+zumNvhbj4Tjzr58ssq7GFgj8XUwfaOgS7Nq6hR4JA+yYzutn+x/2rn2r0jWXMnj3fWu4dr6XmPI/wBOlci9srYNxYwIyYwMnk168Em1uMU6yaVyKpNX0n5xma1/YHYm0Jeuqs52I67kA8yQT4vrE+fGKtacidxjBjznpwa31rtq3btozC6oboFWGgfaUMR16fIVM7kklHqexsd7U0lsqdqIt1xtVQ4AYk5dVWCCsySQcL58yO0tV3dhjbtqYCEBRsDiVtnvNv7pyfgfjUuxdVhtwsGJHjScYbd4kOOufhUS5pFCXbKXIuRfJDknb3ijaN37u4H1g9evjUr5mSoe331xLdwbw1o77inYbZBEMgiFziOu741Sdo6Jrdzu/tYKiAdwImSJJxznODWx0mn7pVWCZEs8RJ6KRzLcBei7jzzlfaa7uvbZHgBDMZG9txLRHAEAT5ieK9GGbcq6FRSXzcVsqfhPHT64qf2SF3rcuIGUcKDG7/Uc49BEmoxuEgZO2ekN8f8AWf6/003ZOgsXbSsqlbygsJbFyJjcs9JHRenImuvET0QO0FbLO3Z0lz/DRkfqAxBgGYIbdAPoQfhUbUe0N9rpSzBBO1RBAxicEYhSfhFDsaz/AP6fILbaR5sXQbj6mD99RuxLbFVcjadoEGD5RAGZIHHzr5lJW3v7/wB7HfsF7Up3t5LbGWCAzt43MVIgnI8AMetUPbHY3cvAbwxOSMA/ZA5/GRWkvXtOj+JgzyR1cglpMxiZP5zUL2pZLgXavjXkkESscnMRkZwa9HD5JKUY9DE4pqzOogA489pBJkRMnHlM/A0qykef72cEeYA9QOYo2Vh4YHi6ZJkwckfDypCqYAfMnoTIIxk9PifP6fROFDpDdGBjGDPpjGenP/cd4ekgkGAeDmJgDPH9emKJ8+Z4HBwBwPl/amv1hvcggTywCj4zwPOgEIwMyRIk7W4x0XpP5ipWnRiIQMRJAY7FMr4iLckRAMkiDEExwW1bKhlVu8IzMDJ5OCQZmYI+Gas+zNOwNtwA84RLW7xhWkkm7O1ZGSIkDyyAA6WUslrjb7kMFH7SGMhhnkgMAC0g8cTNTU0g1mnW4CP1hJATA71EAB2+ZB4J84OSYqdTZQBRvlbQYDduMvILK20ZUMVEjkA9SIlHR3h3DrJ2ogBBCeLdcMAQON8QBOPnWWuqNJ9CLp9BqH6bUAbJ8GVPUMQSR8sTxE072v2FdBEW7lwggHYhbeeGIKknG2IKL1686lluFhdF8Q6rtBY96XVmDAWyZZhgx8RioOnFwIGuIsgkWt6gE3CwO2HXcphfFAJIwCCBJSJpKi57N3QVADEw5ACmN4mNrEbXE45HBPSq/WaS4jFCpJUmRuQsdstLKCWTA4IrQ3u2S6hGFzu2we7JGw8LvXJfLfaBnAywzBUuAxuW7Fw7BhUuB4BlQyLthRtIggSBBPFVMjKN1RiCMA5AiTP+oR6c0osAZBaDjgSJzHn/ALVJsXbSugvWxtBYnaDMMsgtvMtGIBOJxmpCafTMIN9jNxG2900uArAICcCSYyRzOelBWoCYK+I+KBxhQSWyf8pyT/al2bDOx90TxuYAsZEJbn3jJHw86nW9fbRu8PeuVINtXEKpAxJVzvBEBhCz91NDWgMHNq1IUgFDd3DBjYWcgNJndzknmqQrrjsTtZBKkr646Eg5yD9KFOXTA3K55zugMCZI8RPimGzjg+dCgoZLswiMDg+XoPzFJ7uRmY9SOTPP0p4uY93PpyOYA9fShbvDrkwOeB5SOJ/ChRgaeT4eOB1kjkDz6fWuoezmpQqJPEfn7q5wBnIj1z93mc9Kndla82mHhJHLZPiyDIxzH561mStUefPi1rbodpuhbtprZIg+c48uKq/Zq1dtXHDKVtrIgyR6FZ/MVU9me0AdccfT4z5eVS37fwQGAOOTz9a8b4eV7HljncVTRc9s6sEEA521yX2hug3oBkqDI+J4PSrzt72k2hlTLsctztEYjzjy6SayZUEGZM/aIJn84E16MMXFUzthx3LxBneTwDPQAAEznPJrX6js7fp7Iskuc7XdxAQiCDtElpAEAEjbmMTk2iAOQPMCPl+RU3s/tO5awrbFfmOvA8IP9vTpTJFyWx6mjT6DsdxeN67fc3ABuVNqAqZhWWCWkzEgdT0rRX9Mw07XSnj2tcCokngKnhUeMmOSeINVvsybe3LM8NvJMQxcQoImVMAwsdCetTz7RquqAdTdsqp37Invg0qVJIBCiVjAljzArwy1OVMyUL9qhyEsMHfnfnZaB5diQN1w9B5/CBnfaCyqOttQGCr45yQ3OQPd8J4H9a0HtB21bFy53CkO7s8kKBb3ncSBmXzycD6VkXaSTzyTu6Sescz95+NenDCt+hpIIW4GYHEYjP8AqgRjofP5i/7K0DFEuWHQuvKknw5yuATBUkZHWs93fLEfWYHy6E46VNsagrG2QwmZyD6T06eXFdc0HONI6QlTNnorlsXCzwpJUEzy0+6J5J/3qk7X1rWGW1PHLAAHacAoOgMH1xUczd06Eklrd3mSSQW8znqB/wAtL7esd+BqLR3tbXuriDkQS0gdR4j93kY+fHElPzf30OzltsN3tHbUpcG7YSpJGQIid3yzPl8KY9qY3rAGIbnJEAQR0iDB+PEU7Z1RtWHtv9sEASMKYJD9Bmcep4qnu3DuMvn4kfIAx/tjFenDjblqfQxKW1BadYyVmchszOYj+/PSnSV5hzjoxXPU84Hp8KaNtgcfM5n64/PnTgBMAbc5IDeLk4AJktz7s5jivYcxjuIPORMdcfAdQOQPvpwESJG2T1HTBZmLeknPEVMt9n3C5BDIYkE7QJ/o/wCcjilaMWkNwvvu7QMLKqWJBVTIJ5jOODjBlYEaGwzTtlSY3EFpAOV2QOSSRJB4Mfam4KgOEmAQouGd7OFtrblpgLyeOfMxiOnbXdbEVEXczq4tptnYQMtuLN1GSRnpTfYXaBW6ruxKlG2kfZcHaTHGZ2+m9IErWXZUkK06pbc+HvSgMFwe7UKpdmGS1xiZyQBuOOimpu6g3Cd2X8c7YAKiW2FQAIEHgxxjyue2bmSAoZWCEkEspWA4B2kFTkATk7BGTVOH2kESp8xInoREf086ELHSXLmpItEh5HhLchlUkAHoSA3PPwFV5sX7bbnFzcvDMGBAXqJyBnn1xT3Zdtzetd1IYuACB4Ukwfjgngj04xfrq3O8Jq4BJ2MwLe7l1kmS+QQp28seM1OpXyKns5kuahg9tU8LLcbdt2lkNsSCcsSdsArk54kMdpdlm0FcBgpEJcSSACYhGkblkkCSrYMggYsO0ezLyKWFw3dwLFEO7ZugGQfFjd7wVcAxGJhWNY9nNwOqEw1tl3h1671cgDgeKDMZ/wA2rJRAuatH/wAS0tx8APvZNwGB4VMT5x6+dN661aMdyx25BVpm3Ina08jByOo6SKl624UbaEUKYZfeRXQ+64VCqmes7s+QxVfduyREiCMAKOkyAojgk4HWapAu8bCkQOnx6HPBJ6mlEkHrIMHM/dP5xSiSQPAPwxg0dxDwAw4jMfOenI4oBrBDzgRnBP2lgGOf9qKlC2cnkYkgRE8SB8/rQqgaLnnB9fIf2+NLW2OOBknrj1+760agj3cHOc8HH9Kb+HrmPvPrUA46jnJPrx9KuOw/Z+/qkuNZyLbWwVyJNxtoCxzAlm/yj4CqezfMYUA5z5/AfnpT1i+6QVdlKkkFXI2kiCQehPB9KAv/AP2J1Rk7bRCwSwuWmHAM4ORtdWniHTqQKl2f0f6reFZrSHwwJDZPmBOAcTxgxVBp+19Qp3C/eDZAPeMSfePnByxM+ZJ9ab/XLs/4lyYIkXHk9J5ngnj8aAutL7Gap1BREUHZt3XFBJuAMqiSJkHj/tWfBBA8oHzH5/7VIPaV4iTevEg4JuuYJzMzg8majHIZjAPMDj1H9+aAVuiOn5wMY86ldkdnvqbyWVZULl/ExIXwIzkn02qfuqvZ1Ank+nl+R+YpYYHgwYII9CIPB4gkR8fOgNTf9hdXLKO6fbsH+IsSyd4V8QEMPDhgJ3LHNIu+xeqW21wBIS33hCuDgsdvXO5QWH+kjBxVENVdBJF+94pB8bjcIHvZyCIHnEdKDdo3iZN+7uktHeXMGRn3uZA48h5CgLLtf2a1Gnts91UARgjQ6tB8PvKDP2l6fbWqgGOSBPORyMcfhOaU+pdsu7tuyfESJwOJzwOT9keUhkzgD8J8yJyPyKUCw7K0B1F5LSsqs27LSoAUF5YgeS/iavNR7DalSyjum2EKSr/aNs3CsNtggbcMBO9eayink7tpC/OGBXkQIzBnoakrrroOL12WyQt1vF0hs5wv0igLsexmrHhKWgYDf4yyylkXcPMAt6cN6S/b9htUeUt+8BBdTmf3pMCI5IneKzx7Qv8APf3ZaTi5cyQFzPMwq558I8qQO0boyt27OWnvGkeozMwTPmCZ60BdaH2Wv37S3bRVt24EbtpXawWHkfaiQvJEH4PWfYbVFlAFseI2w25QZA3+6DPuHfHO2s8dTdCx3r7YcQWO0BzLrgxBJBPniZpf67fkTduMwMqGvXCNxk/vdZjp7xk9aAjXSAY4OZBxnr6D4en1f0tp2YGxbe5BkyJCkEctgDoMnPHWKc0ly5auBlQXAzKABLZUZSUOIkjaR9kR6jtDWNcCpAECG2YVifQSCBJAgkSWI5oUe07LaMKu29+8QhFs5lkC8GOSog7Qccld7VwN5ui8xj3ix8Q3kMcwnTH+UdCDUTR6cfsyzRDKrKoMrvJAwRtEqGyT8uJTo52N4QEba0QJAEwE3GTInMEeA+RqAagzC+JjBgDJYGTAGcfmKt+zbTlwLrrIDOV2o7Mu0khjtI+yDJMwp4K1V9+wXaIAbJC4+O+Ruf4HExHFS+y2VAt7cFJc20ENMjYzkgDjayrH+cnBAkwL157xzsBgIMCThTECcnbIHwWYHVdjs4qpNxAWObaGBcdip27vEG2Y4HiO4GQM1IFgrb3b+8W0WL2wAFIKi4qtI2kHPG7/ABDHEmnLMWhC3iYxLQwzuYzIAmDnGPKgLbQa3UI5u94JUEhSfDu95ZtqIUjbJDKDAPMimU1dpVZ0R9nhVrRjaAwbYWKkE8EcjnaRBkloNNFuFKsbjm3MEhFCEdQpJi5jp4vlTHZjkk2gVa3c6ncAXC+CY8W0MBgH1jpQF13iXVDI0RAkb1feRtBG0gdeDIgSOYEG32m14qGuM7Rtgs67jIIdM7YMZUhTlongVun1QtuHUsBECNoJ4kj9z3QPEWOZ84ttJrFgl1DK7OBcZQH2mFVXciWO3adx5BODDVKoWQW1m2bd1TcQkbgxM9YdNsbTtIEQfdGPCKjazQ+Lci+HbKtnaBmdzExHIzB8OQDzbNcsugtqFLp3kMA+djLtQb23SxfaIPMiCCKjam1bKFUlWtrut7oDRg3d6kBuZzn3cY5oKYnz2joR/wBjHSk7RA4jPmIzyY6TTh84k+ec/wBvj8aR69Opkn6fhFUABg/7x8iaFKugDHveoEfceD+IoqAaQ5/rwTxTkEZPp056+X3zSLWVLHmYn4FRRgeI+nFCC5+14T6Rwfnz99E6kfZg/nyNC6PCPif70FGfl+P4UAssBHhIP+qfkIEUQyMzj/mHxx+fSivIAWI6TH0o7ZlROcigHEaIMz5+cfPiaaTHUesifIz503buHPoTiBHHlTxUbeBz+J/tzQCmBhSeDwD9Mj5USsFHnJGf6Rn8/OjYyAYGB5AdPSkkzs9ZoAyTJMCY5k8+Zg/P5UMT1PEZjjgsSOOfXij/AHfXmnUwR8R/6aAb3j5eRIjy5P8AX8KSrBhAE5J88ZxkffRW87R57p+URSbTbuc4/wBv7UA4tnjxHaJ6BoifKSBRBV4zPJAHPmRBpL9PUx8qkm2JQeYPn5Hjy+VAMNnwmPoAPSYAk0QXEAH04J+g5/2+s3tiwqXrqKoCq7AYEgbiOTn76gm6SQCcSBHpQCiI6gmMHqPxBxTllgpBJiDM+9EGchSJJjiRzyOQBdKriOCZgEznIJyKasHIHQtBoCfd1a7NlpSoLNunxFlYLAmIVcD9mJxEkwDTekUswtkBROWIwvMkzEdYB84qPdO3ZHXn6A4PSrHt+2LN0LbAUMoJPvNJuOvvNLcIvXpQoxqdiqLaiFDNuYgS15CZyQNwVXEAj7TYzhm5dLPueSWaWhUk4jB4HMcz6Gmrl0lbQJwXcRx9m2/TjxOx/wCY0rT8fX04UHpQgtCvEOMgCCGLEmInGw59fhPMi/2kCi20QAD3SQHYFveJydxYhQZ4wAMCIFxYUR6/+qnEuEXAoJAjHmJIna3K8ngihS1s6Pwd2zftLsEqRLZnZ4RBwqtiMd5/lkRLPZzs5g25BJLF0QQOv0gwc+hoo3aR7rS1w3AhckklZjJ6mDE88eQpvWa66Vk3HMh5BYlfsfZPh+0enWgLjQ20AtqyIwIvKtxDJZ7ltlbaFJByFG6MBcQapbbbDJztYKQcCPcuSMEEBwBJESeoq47SvE/rKmCEQ7RA8O246ALjA24jiCfM0zatKdJdcgFrTBUJzggYYHDjwrAaYgREVEGU4I2iBJ/eBMHMSFYA8UIOG2zAGcHAPGTgfCjQ7izHJjnz8QGfPFNsPe+MfdVBPv61SBNpJwCYALLlsngx4BlTEcU6bguhWJVAW7oKIMsVIRogQSZlsDwnzIqCR4VPmP7CpHYS/tmHQITHqr2yJ86Ag3QVJEcRyNhzxuU8fP7+aTB96J5x9/T5VK1I8QOP8NT8Sdgk+fNRn95vTdH30ASAecHz9D5UKSnShQH/2Q==" alt="Bio Fertilizer">
+      <i class="fas fa-heart like-btn" id="likeBtn"></i>
+    </div>
+
+    <!-- Product Info -->
+    <div class="reveal">
+      <div class="product-title">Bio Fertilizer (Liquid Culture)</div>
+      <div class="rating">★★★★☆ 4.4 | 960 Ratings</div>
+      <div class="price">₹179 <del>₹220</del></div>
+
+      <div class="desc">
+        <h4>Product Details</h4>
+        <p>
+          Bio-fertilizers are living microorganisms that enrich the nutrient quality of soil. They help improve plant growth by increasing the supply of essential nutrients through the natural processes of nitrogen fixation and phosphorus solubilization.
+        </p>
+
+        <h4>How to Use</h4>
+        <ul>
+          <li>Mix with water and spray near root zone</li>
+          <li>Apply every 15–20 days for better results</li>
+          <li>Use in early morning or evening hours</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+
+  <!-- Sticky Buttons -->
+  <div class="btn-group">
+    <button class="btn" onclick="addToCart()"><i class="fas fa-cart-plus"></i> Add to Cart</button>
+    <button class="btn buy-btn" onclick="buyNow()"><i class="fas fa-bolt"></i> Buy Now</button>
+  </div>
+
+  <footer>© 2025 Agro Crops — All rights reserved.</footer>
+
+  <!-- Script -->
+  <script>
+    ScrollReveal().reveal('.reveal', {
+      delay: 100,
+      distance: '40px',
+      duration: 1000,
+      origin: 'bottom'
+    });
+
+   const likeBtn = document.getElementById('likeBtn');
+const productId ='biofertilizer';
+
+
+let wishlist = JSON.parse(localStorage.getItem('wishlist')) || [];
+if (wishlist.includes(productId)) likeBtn.classList.add('liked');
+
+likeBtn.addEventListener('click', () => {
+  wishlist = JSON.parse(localStorage.getItem('wishlist')) || [];
+  if (wishlist.includes(productId)) {
+    wishlist = wishlist.filter(id => id !== productId);
+    likeBtn.classList.remove('liked');
+  } else {
+    wishlist.push(productId);
+    likeBtn.classList.add('liked');
+  }
+  localStorage.setItem('wishlist', JSON.stringify(wishlist));
+});
+
+
+    function addToCart() {
+      let cart = JSON.parse(localStorage.getItem('cart')) || [];
+      const existing = cart.find(p => p.id === productId);
+      if (!existing) {
+        cart.push({
+          id: productId,
+          name: "Bio Fertilizer",
+          price: 159,
+          quantity: 1,
+          image: "https://5.imimg.com/data5/SELLER/Default/2021/4/KE/ZT/AK/26066047/bio-fertilizer-500x500.jpg"
+        });
+        localStorage.setItem('cart', JSON.stringify(cart));
+        alert("✅ Added to cart!");
+      } else {
+        alert("🛒 Already in cart!");
+      }
+    }
+
+    function buyNow() {
+      addToCart();
+      window.location.href = 'cart.html';
+    }
+    let cart = JSON.parse(localStorage.getItem('cart')) || [];
+const existing = cart.find(p => p.id === productId);
+if (!existing) {
+  cart.push({ id: productId, name: "Bio Fertilizer", price: 179, quantity: 1, image: "..." });
+  localStorage.setItem('cart', JSON.stringify(cart));
+}
+function buyNow() {
+  const product = {
+    id: productId,
+    name: "Bio Fertilizer",
+    price: 179,
+    quantity: 1,
+    image: "https://..." // image link
+  };
+
+  localStorage.setItem('checkoutProduct', JSON.stringify(product));
+  window.location.href = 'checkout.html';
+}
+
+  </script>
+</body>
+</html>

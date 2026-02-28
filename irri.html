@@ -1,0 +1,160 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Irrigation System | Agro Crops</title>
+  <style>
+    body {
+      background: #f0fff8;
+      font-family: 'Segoe UI', sans-serif;
+      color: #2e5f2e;
+      margin: 0;
+      padding: 0;
+    }
+
+    header {
+      background: linear-gradient(to right, #4caf50, #c8e6c9);
+      padding: 40px 20px;
+      text-align: center;
+      color: white;
+      animation: fadeDown 1.2s ease;
+    }
+
+    header h1 {
+      font-size: 2.6em;
+      margin: 0;
+    }
+
+    .container {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 30px;
+      padding: 40px 30px;
+      animation: fadeUp 1.5s ease;
+    }
+
+    .card {
+      background: #ffffff;
+      border-radius: 20px;
+      padding: 25px;
+      box-shadow: 0 6px 18px rgba(0, 0, 0, 0.1);
+      flex: 1 1 420px;
+      max-width: 600px;
+      transition: 0.3s ease;
+    }
+
+    .card:hover {
+      transform: scale(1.02);
+      box-shadow: 0 10px 28px rgba(0, 0, 0, 0.15);
+    }
+
+    .image-section img {
+      width: 100%;
+      border-radius: 16px;
+      height: auto;
+      box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+      transition: transform 0.3s ease;
+    }
+
+    .image-section img:hover {
+      transform: scale(1.05);
+    }
+
+    h2 {
+      color: #33691e;
+      margin-top: 20px;
+      border-bottom: 2px solid #aed581;
+      padding-bottom: 8px;
+      font-size: 1.5em;
+    }
+
+    ul {
+      list-style: circle inside;
+      font-size: 15.5px;
+      line-height: 1.7;
+      margin-top: 10px;
+    }
+
+    footer {
+      text-align: center;
+      background-color: #e8f5e9;
+      padding: 20px;
+      font-size: 14px;
+      color: #3e5e2e;
+      margin-top: 50px;
+    }
+
+    .back-btn {
+      display: inline-block;
+      margin-top: 30px;
+      padding: 12px 25px;
+      background-color: #66bb6a;
+      color: white;
+      border-radius: 8px;
+      text-decoration: none;
+      font-weight: bold;
+      transition: 0.3s;
+    }
+
+    .back-btn:hover {
+      background-color: #388e3c;
+    }
+
+    /* Animations */
+    @keyframes fadeUp {
+      from { opacity: 0; transform: translateY(40px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    @keyframes fadeDown {
+      from { opacity: 0; transform: translateY(-30px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+  </style>
+</head>
+<body>
+
+<header>
+  <h1>Irrigation System – Water Management in Farming</h1>
+</header>
+
+<div class="container">
+  <div class="card image-section">
+    <img src="https://th.bing.com/th/id/OIP.Y4svjsDNBhWwpfMTNfI3NAHaDh?w=323&h=166&c=7&r=0&o=7&dpr=1.3&pid=1.7&rm=3" alt="Irrigation System">
+  </div>
+
+  <div class="card">
+    <h2>Types of Irrigation</h2>
+    <ul>
+      <li>Drip Irrigation – Delivers water directly to roots</li>
+      <li>Sprinkler Irrigation – Simulates rain effect</li>
+      <li>Surface Irrigation – Traditional flow method</li>
+      <li>Subsurface Irrigation – Underground pipes/channels</li>
+    </ul>
+
+    <h2>Usage & Benefits</h2>
+    <ul>
+      <li>Improves water efficiency & crop productivity</li>
+      <li>Reduces water wastage and soil erosion</li>
+      <li>Enables farming in water-scarce areas</li>
+      <li>Prevents weed growth by targeted watering</li>
+    </ul>
+
+    <h2>Maintenance Tips</h2>
+    <ul>
+      <li>Clean filters and emitters regularly</li>
+      <li>Check pipes for leakage or blockage</li>
+      <li>Flush system weekly to avoid clogging</li>
+      <li>Use water sensors to monitor efficiency</li>
+    </ul>
+
+    <a href="eqi.html" class="back-btn">← Back to Equipment</a>
+  </div>
+</div>
+<footer>
+  &copy; 2025 Agro Crops | Efficient Irrigation & Water-Smart Farming
+</footer>
+
+</body>
+</html>
