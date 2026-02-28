@@ -82,5 +82,5 @@ AgroCrops is an AI-powered web application that:
 # Clone the Repository
 
 ```bash
-git clone https://github.com/your-username/AgroCrops.git
+https://github.com/sol0922/agrotech.git
 cd AgroCrops
